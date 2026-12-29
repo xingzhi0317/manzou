@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>漫走</title>
+<style>
+:root{--st:28px;--fg:#F3F7F6;--dim:rgba(243,247,246,.68);--glass:rgba(255,255,255,.12);--sheet:#17262D;--red:#FF6B4A;--vh:calc((100vw - 40px)*9/16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#101A1F;color:var(--fg);font:16px/1.5 sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;transition:transform .12s}button:active{transform:scale(.93)}
+svg{display:block;fill:currentColor}
+.bg{position:fixed;inset:-60px;background:#1C3640 center/cover;filter:blur(38px) saturate(1.35);opacity:0;transition:opacity .7s}.bg.on{opacity:1}
+.veil{position:fixed;inset:0;background:linear-gradient(rgba(10,18,22,.42),rgba(10,18,22,.62) 45%,rgba(10,18,22,.86))}
+:root{--sq:min(calc(100vw - 40px),calc(var(--h,800px) - var(--st) - 440px))}
+#now{position:relative;height:var(--h,100%);padding:var(--st) 20px 12px;display:flex;flex-direction:column}
+#now{touch-action:none}#full{touch-action:pan-y}
+#vp{position:relative;flex:1;min-height:0;margin:0 -20px;overflow:hidden}
+#pg,#gh{position:absolute;inset:0;padding:0 20px;display:flex;flex-direction:column;will-change:transform}#gh{visibility:hidden;pointer-events:none}
+.gc{width:var(--sq);height:var(--sq);margin:0 auto;flex:none;border-radius:20px;background:#24404A center/cover}.gl{flex:none;height:56px;margin-top:12px}
+.gs{font-size:25px;line-height:1.25;font-weight:700;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ga{color:var(--dim);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gb{height:65px;flex:none}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;flex:none;gap:12px}
+#taste{display:flex;align-items:center;gap:12px;height:48px;min-width:0;font-size:17px;font-weight:700}#taste span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vid{height:36px;padding:0 14px;border-radius:18px;background:var(--glass);font-size:13px;flex:none}
+#cov{width:var(--sq);height:var(--sq);margin:0 auto;flex:none;border-radius:20px;background:#24404A center/cover;box-shadow:0 18px 44px rgba(0,0,0,.34);transition:opacity .25s}
+.v #cov{opacity:0}
+#lr{flex:none;height:56px;margin-top:12px;font-size:17px;line-height:26px;overflow:hidden}#lr p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#l2{color:var(--dim);font-size:15px}
+#full{display:none;flex:1;min-height:0;overflow-y:auto;padding:34% 0;font-size:20px;line-height:1.45;font-weight:700;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent)}#full::-webkit-scrollbar{display:none}#full p{margin:0;padding:9px 0;color:rgba(243,247,246,.42);white-space:pre-line;overflow-wrap:anywhere;transition:color .25s}#full .on{color:var(--fg)}
+#lt{display:none;gap:22px;flex:none}#lt button{min-height:40px;color:var(--dim);font-size:14px}
+.f #cov,.f #lr,.f .sub,.f #msg{display:none}.f #full{display:block}.f #lt{display:flex}.f .mid{flex:none}.v #lr{opacity:.9}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:8px 0}
+.ti{display:flex;align-items:center;gap:14px}.ti div{flex:1;min-width:0}
+#song{font-size:25px;line-height:1.25;font-weight:700;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#artist{color:var(--dim);margin:4px 0 0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#like{width:52px;height:52px;display:grid;place-items:center;flex:none;margin-right:-10px}#like.on{color:var(--red)}
+#msg{color:#FFD0C2;font-size:14px;margin:4px 0 0;min-height:21px}
+.sub{display:flex;gap:22px;flex:none}.sub button{min-height:40px;color:var(--dim);font-size:14px}
+#seek{height:32px;display:flex;align-items:center;touch-action:none;flex:none}
+#seek div{position:relative;width:100%;height:4px;border-radius:3px;background:rgba(255,255,255,.22)}#fill{display:block;height:100%;width:0;border-radius:3px;background:var(--fg);position:relative}
+#fill:after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--fg)}
+.time{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:-6px;flex:none}
+.ctl{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;padding:10px 0 4px;flex:none}
+#talk{justify-self:start;height:52px;padding:0 18px;border-radius:26px;background:var(--glass);font-weight:700;font-size:15px}
+#pp{width:76px;height:76px;border-radius:50%;border:2.5px solid var(--fg);display:grid;place-items:center}
+#next{justify-self:end;width:60px;height:60px;display:grid;place-items:center}
+#say{position:fixed;inset:0;z-index:5;background:rgba(8,14,17,.6);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#say.on{opacity:1;visibility:visible}
+.pan{background:var(--sheet);border-radius:22px 22px 0 0;padding:20px 20px 18px}.pan p{margin:0 0 14px;font-size:18px;line-height:1.45;overflow-wrap:anywhere}.pan .chips{margin-bottom:14px}.pan .chips button{min-height:42px;font-size:14px;padding:0 14px}
+.inp{display:flex;gap:10px}.inp textarea{min-height:52px;height:52px;padding:14px}.inp button{height:52px;padding:0 20px;border-radius:26px;background:var(--fg);color:#12201F;font-weight:700;flex:none}.inp button:disabled{opacity:.45}
+#keybox input,#keybox select{width:100%;height:48px;border:0;border-radius:14px;background:var(--glass);color:inherit;font:inherit;padding:0 14px;margin-top:8px}#keybox option{color:#111}
+#sheet{position:fixed;left:0;right:0;bottom:0;top:calc(var(--st) + 48px);z-index:4;background:var(--sheet);border-radius:22px 22px 0 0;overflow-y:auto;padding:6px 20px 30px;transform:translateY(102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+#sheet.on{transform:none;visibility:visible}#sheet.full{top:0;border-radius:0;padding-top:calc(var(--st) + 28px);background:linear-gradient(#25505C,#101A1F 62%)}
+.sh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--sheet);margin:0 -20px;padding:8px 20px;z-index:1}.sh b{font-size:18px}.sh button{min-height:44px;padding:0 6px;color:var(--dim)}.full .sh{display:none}
+.hi{display:none}.full .hi{display:block}.hi h1{font-size:40px;line-height:1.1;margin:0 0 10px}.hi p{margin:0 0 26px;color:var(--dim)}
+h2{font-size:16px;margin:24px 0 8px}p.h{color:var(--dim);font-size:14px;margin:8px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.chips button{min-height:44px;padding:0 17px;border-radius:22px;background:var(--glass)}.chips .on{background:var(--fg);color:#12201F;font-weight:700}
+textarea{width:100%;min-height:88px;border:0;border-radius:14px;background:var(--glass);padding:12px 14px;font:inherit;color:inherit;resize:none;outline-offset:2px}textarea::placeholder{color:rgba(243,247,246,.45)}
+.big{width:100%;height:54px;border-radius:27px;background:var(--fg);color:#12201F;font-weight:700;margin-top:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid rgba(255,255,255,.09)}.row span{flex:1;min-width:0;overflow-wrap:anywhere;padding:8px 0}.row button{min-height:44px;min-width:48px;color:var(--dim);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="bg" id="b0"></div><div class="bg" id="b1"></div><div class="veil"></div>
+<section id="now">
+<header><button id="taste" aria-label="我的口味"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 5h18v2.200H3zM3 11h14v2.200H3zM3 17h9v2.200H3z"/></svg><span id="tn"></span></button><button id="vid">看视频</button></header>
+<div id="vp"><div id="gh" aria-hidden="true"><div class="gc" id="gc"></div><div class="gl"></div><div class="mid"><div class="ti" style="min-height:52px"><div><p class="gs" id="gs"></p><p class="ga" id="ga"></p></div><i style="width:42px"></i></div><div class="gb"></div></div></div><div id="pg">
+<div id="cov" role="button" aria-label="看歌词"></div><div id="lr" role="button" aria-label="看整首歌词"><p id="l1"></p><p id="l2"></p></div><div id="full"></div>
+<div class="mid"><div class="ti"><div><h1 id="song"></h1><p id="artist"></p></div><button id="like" aria-label="喜欢"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 21C5 15.6 2 12.3 2 8.4 2 5.4 4.3 3 7.2 3 9.1 3 10.9 4 12 5.6 13.1 4 14.9 3 16.8 3 19.7 3 22 5.4 22 8.4 22 12.3 19 15.6 12 21Z"/></svg></button></div><p id="msg" role="status"></p>
+<div class="sub"><button id="other">换个版本</button><button id="ban">不听这个歌手</button><button id="web">B 站页面</button></div></div>
+</div></div>
+<div id="lt"><button id="ls">歌词慢半秒</button><button id="lf">歌词快半秒</button><button id="lx">换一份</button></div>
+<div id="seek"><div><i id="fill"></i></div></div><div class="time"><span id="t">0:00</span><span id="d">0:00</span></div>
+<div class="ctl"><button id="talk">跟它说</button><button id="pp" aria-label="暂停"></button><button id="next" aria-label="下一首"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 4.500v15l11-7.500zM17 4.500h2.600v15H17z"/></svg></button></div>
+</section>
+<section id="say"><div class="pan"><p id="re" role="status">想换什么口味？直接说。</p><div class="chips" id="sug"></div><div class="inp"><textarea id="q" aria-label="想听什么" placeholder="太吵了，来点安静的英文歌"></textarea><button id="send">发送</button></div></div></section>
+<section id="sheet"><div class="sh"><b>我的口味</b><button id="shut">收起</button></div>
+<div class="hi"><h1>漫走</h1><p>选几个喜欢的，剩下的交给它。</p></div>
+<div class="chips" id="tags"></div><p class="h" id="tip"></p><button class="big" id="start">开始放</button>
+<h2>加歌、加歌手</h2><textarea id="ta" aria-label="加歌、加歌手" placeholder="朴树 - 平凡之路&#10;许巍"></textarea><p class="h">一行一个，可以整段粘贴。只写歌手，就去找他的其他歌。</p><button class="big" id="add">加进去</button>
+<h2>手机里的歌</h2><p class="h" id="loct"></p><button class="big" id="scan">扫描手机里的歌</button><div class="chips" style="margin-top:12px"><button id="pickf">自己选文件</button><button id="only"></button><button id="lclr">清空</button></div>
+<h2>播放</h2><div class="chips"><button id="g0">从头放</button><button id="g1">从开唱放</button><button id="g2">直接跳副歌</button></div><p class="h" id="lat"></p>
+<h2>智能选歌</h2><p class="h" id="ks"></p><div id="keybox"><select id="who" aria-label="用哪家"><option value="claude">Claude</option><option value="deepseek">DeepSeek</option></select><input id="model" aria-label="模型名" autocapitalize="off" spellcheck="false"><input id="key" type="password" aria-label="API 钥匙" placeholder="粘贴 API 钥匙" autocomplete="off"><button class="big" id="ksave">保存钥匙</button></div>
+<div id="mine"><h2>我加的</h2><div id="mineL"></div></div><div id="lk"><h2>喜欢的</h2><div id="lkL"></div></div><div id="bl"><h2>不听的歌手</h2><div id="blL"></div></div></section>
+<script src="songs.js"></script><script src="core.js"></script><script src="talk.js"></script><script src="lyric.js"></script><script>
+var $=function(i){return document.getElementById(i);},A=window.App,C=Core,st;
+try{st=Object.assign(C.fresh(),JSON.parse(A.load()||'{}'));}catch(e){st=C.fresh();}
+st.q=Array.isArray(st.q)?st.q:[];st.skips=st.skips||[];st.mood=st.mood||null;st.local=st.local||[];st.only=!!st.only;if(st.go===undefined)st.go=st.cut===false?0:1;st.off=st.off||{};st.ai=st.ai||{who:'claude',model:{claude:'claude-haiku-5-5',deepseek:'deepseek-flash'}};
+var cur=null,busy=null,rid=0,want=true,stt={},t0=0,started=false,fails=0,ended=false,tapAt=0,waiting=false,retry=0,bgi=0,drag=false,keepMood=false,asking=0,aid=0,vid=false;
+var PLAY='<svg width="36" height="36" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg width="36" height="36" viewBox="0 0 24 24"><path d="M6 4h4.200v16H6zM13.8 4H18v16h-4.200z"/></svg>';
+document.documentElement.style.setProperty('--h',innerHeight+'px');var H0=innerHeight,W0=innerWidth;addEventListener('resize',function(){if(innerHeight>H0||innerWidth!==W0){H0=innerHeight;W0=innerWidth;document.documentElement.style.setProperty('--h',H0+'px');}});
+window.inset=function(n){document.documentElement.style.setProperty('--st',n+'px');};inset(A.top());
+function save(){A.save(JSON.stringify(st));}
+function msg(s){$('msg').textContent=s||'';}
+function mmss(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);}
+function ahead(){return st.q.map(function(p){return p.x;}).concat(cur?[cur.x]:[]);}
+function choosePick(skip){ // 有刚说的口味，就先放那一组
+ if(st.mood&&!st.only){var a=ahead().map(C.key),h=st.hist.map(function(h){return h.k;});
+  while(st.mood.songs.length){var x=st.mood.songs.shift(),k=C.key(x);if(a.indexOf(k)<0&&h.slice(-60).indexOf(k)<0&&st.block.indexOf(x.a)<0&&(skip||[]).indexOf(k)<0){if(st.mood.songs.length===5)more();return x;}}
+  if(!asking)st.mood=null;}
+ return C.pick(st,CATALOG,null,skip||[],ahead());}
+function localOf(x){if(x.x)return null;var k=C.key(x);for(var i=0;i<st.local.length;i++)if(C.key(st.local[i])===k)return st.local[i];return null;}
+function localP(x){return{x:x,r:{bv:x.l,title:x.s,uri:x.uri},rs:[]};}
+function oldest(){var last={};st.hist.forEach(function(h,i){last[h.k]=i;});var a=ahead().map(C.key),p=st.local.filter(function(x){return st.block.indexOf(x.a)<0&&a.indexOf(C.key(x))<0;});if(!p.length)p=st.local.slice();
+ if(!p.length)return null;p=p.map(function(x){var v=last[C.key(x)];return{x:x,v:v===undefined?-1-Math.random():v};}).sort(function(m,n){return m.v-n.v;});return p[0].x;}
+var btN=0;function setBoot(){var x=oldest(),n=++btN;if(!x){A.setBoot('');return;}var p=localP(x);function w(){if(n===btN)A.setBoot(JSON.stringify({id:x.l,uri:x.uri,t:x.s,a:x.a,at:at(p)}));}w();look(p,w);}
+function find(x,then,skip,tries){if(!x){then(null);return;}var lo=tries===9?null:x.l?x:localOf(x);if(lo){var tk={};busy=tk;setTimeout(function(){if(busy!==tk)return;busy=null;then(localP(lo));},0);return;}
+ var id=++rid;busy={id:id,x:x,then:then,skip:skip||[],tries:tries||0};A.search(id,C.query(x));}
+window.onResults=function(id,json){
+ if(!busy||busy.id!==id)return;var b=busy;busy=null;var rs=[];try{rs=JSON.parse(json);}catch(e){}
+ if(!rs.length){b.then(null,'net');return;}
+ var r=C.choose(st,b.x,rs);
+ if(r){b.then({x:b.x,r:r,rs:rs.filter(function(o){return C.choose(st,b.x,[o]);}).slice(0,8)});return;}
+ var k=C.key(b.x);if(!b.x.x)st.miss[k]=(st.miss[k]||0)+1;
+ if(b.tries>=5){b.then(null,'none');return;}
+ var sk=b.skip.concat([k]);find(choosePick(sk),b.then,sk,b.tries+1);};
+// 手里一直备着三首，第一首提前缓冲
+function fill(){
+ if(started||wasR)pre();
+ if(busy||st.q.length>=8)return;
+ find(choosePick(),function(p,why){
+  if(p){if(waiting){waiting=false;play(p);return;}st.q.push(p);save();fill();return;}
+  if(waiting&&why==='net'&&st.local.length){waiting=false;play(localP(oldest()));msg('连不上 B 站，先放手机里的歌。');return;}
+  if(waiting){waiting=false;if(why==='net')msg('没搜到结果。可能没网，或者 B 站要你先验证，点“B 站页面”看看。');else msg('没找到合适的，换个风格或者多加几首试试。');want=false;A.stopped();draw();}
+  else{clearTimeout(retry);retry=setTimeout(fill,15000);}});}
+var rdy={},timed=0,wasR=false,pt=-1,fixed=false;window.onReady=function(id){rdy[id]=1;};window.onGone=function(id){delete rdy[id];};
+function isReady(p){return !!(p.x.l||rdy[p.r.bv]);}
+function pre(){var l=st.q.filter(function(p){return !p.x.l;}).slice(0,A.ahead()),b=backs[backs.length-1];if(b&&!b.x.l)l.push(b);A.preload(l.map(function(p){return p.r.bv+':'+at(p);}).join(','));warm();prep();}
+// 提前查好排队歌曲的歌词，算出从哪一秒开始放
+var preL={},preN=1000000,fly={};
+function at(p){if(!st.go||p.x.g.indexOf('纯音乐')>=0)return 0;if(p.lq===2)return st.go===2?p.a2:p.a1;var d=p.x.l?p.x.d:C.sec(p.r.dur||'');return d&&d<120?0:15;} // 没歌词就估一个
+function song(p){if(!p.x.x)return p.x.s;var m=/《([^》]{1,40})》/.exec(p.r.title);return m?m[1]:null;}
+function lk(p){return C.key({a:p.x.a,s:song(p)})+(p.x.l?'':'|'+p.r.bv);}
+function look(p,then){var s=song(p);if(p.lq===2||!s||p.x.g.indexOf('纯音乐')>=0){then();return;}var k=lk(p);if(fly[k])return;fly[k]=1;
+ preL[++preN]=function(j){delete fly[k];if(j==='ERR')return;var a=[];try{a=JSON.parse(j);}catch(e){}var d=p.x.l?p.x.d:C.sec(p.r.dur||'');p.lq=2;p.a1=p.a2=d&&d<120?0:20;
+  var net=a.some(function(c){return c.src==='net';}),b=net&&!d?null:Lyric.rank(a,d)[0];if(b){var ls=Lyric.parse(b.y),a1=Lyric.start(ls,d,b.d,st.off[k]),a2=Lyric.start(ls,d,b.d,st.off[k],1);if(a1>=0)p.a1=a1;if(a2>=0)p.a2=a2;if(net)A.keepLyric(k,JSON.stringify([{y:b.y,src:'saved',d:b.d}]));}then();};
+ A.lyric(preN,k,p.x.a,s,p.x.uri||'',p.x.p||'',false);}
+function prep(){st.q.forEach(function(p){if(p.lq!==2&&song(p)&&p.x.g.indexOf('纯音乐')<0)look(p,function(){save();pre();});});}
+// 优先放已经缓冲好的那首，连着切也不用等
+function go(){ended=true;want=true;if(st.q.length){var i=nextI(),p=st.q[i];
+  // 一首都没备好时，手机里有最近没听过的，就先放它，不干等
+  if(!isReady(p)&&!p.bk){var o=st.local.length?oldest():null;if(o&&!st.hist.slice(-20).some(function(h){return h.k===C.key(o);})){play(localP(o));return;}}
+  st.q.splice(i,1);play(p);return;}waiting=true;msg('正在找歌…');fill();}
+function name(p){return p.x.x?p.r.title:p.x.s;}
+var backs=[],way=1,dy=0,covC={},covK=[],anT=0;
+function nextI(){if(st.q[0]&&st.q[0].bk)return 0;for(var j=0;j<st.q.length;j++)if(isReady(st.q[j]))return j;return 0;}
+function pic(p){if(!p)return '';if(p.x.l)return covC[p.x.l]?'url("'+covC[p.x.l]+'")':'';var c=p.r.c||'';return /^https:\/\/[a-z0-9.\-]+\.hdslb\.com\/[^"'()\s]+$/.test(c)?'url("'+c.replace(/@.*$/,'')+'@720w_720h_1c.webp"),url("'+c+'")':'';}
+function ghost(p,t){$('gc').style.backgroundImage=pic(p);$('gc').style.visibility=p||t?'':'hidden';$('gs').textContent=p?name(p):t;$('ga').textContent=p?p.x.a:'';}
+function still(){clearTimeout(anT);$('pg').style.transition=$('gh').style.transition='none';}
+function place(d,n){var H=$('vp').clientHeight+16;$('gh').style.visibility='visible';$('pg').style.transform='translateY('+d+'px)';$('gh').style.transform='translateY('+(d+n*H)+'px)';}
+function settle(d,n){dy=0;$('pg').offsetHeight;$('pg').style.transition=$('gh').style.transition='transform .3s cubic-bezier(.2,.85,.25,1)';place(d,n);clearTimeout(anT);anT=setTimeout(function(){still();$('gh').style.visibility='hidden';$('pg').style.transform='';},320);}
+// 旧的滑出去，新的跟着滑进来
+function slide(old){var n=way,H=$('vp').clientHeight+16,d=dy;way=1;if(vid||$('now').className==='f'||!H){dy=0;return;}ghost(old,'');still();place(d+n*H,-n);settle(0,-n);}
+function warm(){st.q.slice(0,5).concat(backs.slice(-1)).forEach(function(p){if(p.x.l){if(!covC[p.x.l])A.cover(p.x.l,p.x.uri);}else{var m=/url\("([^"]+)"/.exec(pic(p));if(m)new Image().src=m[1];}});}
+function prev(){if(!backs.length){msg('前面没有了。');return;}var p=backs.pop();if(cur&&!cur.bad){cur.bk=1;st.q.unshift(cur);}way=-1;nob=1;want=true;play(p);}
+var nob=0,goT=0,lastP=0,pend=null;
+function play(p,already){
+ var old=cur;if(cur&&!already&&!nob&&!cur.bad&&C.key(cur.x)+cur.x.x!==C.key(p.x)+p.x.x){backs.push(cur);backs=backs.slice(-30);}nob=0;delete p.bk;
+ cur=p;ended=false;started=false;t0=Date.now();timed=already?0:1;pt=-1;fixed=false;wasR=isReady(p);delete rdy[p.r.bv];stt={};
+ st.hist.push({k:C.key(p.x),a:p.x.a,s:name(p)});if(st.hist.length>600)st.hist=st.hist.slice(-600);
+ if(!p.x.l)st.seenBv.push(p.r.bv);st.seenBv=st.seenBv.slice(-800);save();
+ $('song').textContent=name(p);$('artist').textContent=p.x.a;msg('');
+ $('t').textContent=$('d').textContent='0:00';$('fill').style.width='0';
+ var c=p.r.c||'';if(/^https:\/\/[a-z0-9.\-]+\.hdslb\.com\/[^"'()\s]+$/.test(c)){bgi^=1;$('b'+bgi).style.backgroundImage='url("'+c+'")';$('b'+bgi).className='bg on';$('b'+(1-bgi)).className='bg';$('cov').style.backgroundImage=pic(p);}else{$('cov').style.backgroundImage='';$('b0').className=$('b1').className='bg';}
+ if(vid&&p.x.l)video(false);$('vid').hidden=!!p.x.l;
+ if(!already)sheet(false);draw();if(old&&!already)slide(old);if(p.x.l){if(covC[p.x.l])onCover(p.x.l,covC[p.x.l]);else A.cover(p.x.l,p.x.uri);if(!already)A.playLocal(p.r.bv,p.x.uri,name(p),p.x.a,at(p));}else{var fast=Date.now()-lastP<900;clearTimeout(goT);pend=null;
+  // 连着划过去、又没备好的歌，停下来才加载，不浪费在划走的歌上
+  if(fast&&!wasR){A.hush();pend=function(){pend=null;A.play(p.r.bv,name(p),p.x.a,at(p));};goT=setTimeout(function(){if(cur===p&&want&&pend)pend();},260);}else A.play(p.r.bv,name(p),p.x.a,at(p));}
+ if(p.x.l){clearTimeout(goT);pend=null;}lastP=Date.now();if(wasR&&!already)setTimeout(fill,0);
+ setBoot();lyr(false);}
+window.onCover=function(id,u){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u))return;if(!covC[id]){covC[id]=u;covK.push(id);if(covK.length>10)delete covC[covK.shift()];}if(!cur||cur.x.l!==id)return;bgi^=1;$('b'+bgi).style.backgroundImage=$('cov').style.backgroundImage='url("'+u+'")';$('b'+bgi).className='bg on';$('b'+(1-bgi)).className='bg';};
+// 歌词
+var L=[],Lc=[],Li=-1,Ln=0,Lk='',at0=0,hold=0;
+function lyr(fresh){var s=cur&&song(cur);L=[];Li=-1;$('full').textContent='';$('l2').textContent='';$('l1').textContent='';if(!s||cur.x.g.indexOf('纯音乐')>=0)return;
+ Lk=lk(cur);if(!fresh)Lc=[];A.lyric(++Ln,Lk,cur.x.a,s,cur.x.uri||'',cur.x.p||'',!!fresh);}
+var Lraw=null;
+window.onLyric=function(id,j){if(preL[id]){var f=preL[id];delete preL[id];f(j);return;}if(id!==Ln||!cur)return;if(j==='ERR'){$('l1').textContent='';return;}try{Lraw=JSON.parse(j);}catch(e){Lraw=[];}rankL();};
+function rankL(){if(!Lraw)return;var net=Lraw.some(function(c){return c.src==='net';});var d=stt.d||(cur.x.l?cur.x.d:0)||(cur.r.dur?C.sec(cur.r.dur):0);if(net&&!d)return;
+ Lc=Lyric.rank(Lraw,d);Lraw=null;if(Lc.length)useL(0,net);}
+function useL(i,keepIt){if(!Lc.length)return;var c=Lc[i%Lc.length];Lc.i=i%Lc.length;L=Lyric.parse(c.y);Li=-1;if(keepIt)A.keepLyric(Lk,JSON.stringify([{y:c.y,src:'saved',d:c.d}]));
+ var F=$('full');F.textContent='';L.forEach(function(o){var p=document.createElement('p');p.textContent=o.s;p.onclick=function(){A.seek(Math.max(0,Math.floor(o.t+(st.off[Lk]||0))));};F.appendChild(p);});tickL();}
+function now(){return(stt.t||0)+(want&&started&&!stt.p?Math.min(2,(Date.now()-at0)/1000):0);}
+function tickL(){if(!L.length||!started)return;var i=Lyric.at(L,now()-(st.off[Lk]||0)+0.15);if(i===Li)return;Li=i;
+ var a=L[i<0?0:i],b=i<0?null:L[i+1],two=a.s.split('\n');$('l1').textContent=i<0?'':two[0];$('l2').textContent=i<0?two[0]:two[1]||(b?b.s.split('\n')[0]:'');
+ var F=$('full'),o=F.querySelector('.on');if(o)o.className='';if(i>=0&&F.children[i]){F.children[i].className='on';if(Date.now()>hold)F.scrollTo({top:F.children[i].offsetTop-F.offsetTop-F.clientHeight/2+20,behavior:'smooth'});}}
+setInterval(tickL,200);
+function full(on){$('now').className=on?'f':'';if(vid)video(false);if(on){$('now').className='f';Li=-2;tickL();}}
+function shift(n){if(!L.length)return;var v=Math.round(((st.off[Lk]||0)+n)*10)/10;if(v)st.off[Lk]=v;else delete st.off[Lk];save();Li=-2;tickL();}
+// 手机里的歌
+window.onLocal=function(j,all,no){var a=[];try{a=JSON.parse(j);}catch(e){}
+ if(no){$('loct').textContent='没给权限，扫不了。可以点“自己选文件”，不用权限。';return;}
+ var l=a.map(function(o){var s=String(o.t||'').trim(),r=String(o.a||'').trim();if(!r||/unknown/i.test(r)){var q=C.parseLines(s)[0];if(q&&q.s){r=q.a;s=q.s;}else r='手机里的歌';}
+  else{var pre=C.norm(r);var q2=C.parseLines(s)[0];if(q2&&q2.s&&C.norm(q2.a)===pre)s=q2.s;}
+  return{a:r.slice(0,60),s:s.slice(0,80),g:[],u:1,l:o.id,uri:o.uri,p:o.p||'',d:o.d||0};}).filter(function(x){return x.s;});
+ var seen={},keepF=all?st.local.filter(function(x){return x.l[0]==='F';}):st.local;st.local=l.concat(keepF).filter(function(x){var k=C.key(x);if(seen[k])return false;seen[k]=1;return true;});
+ l.forEach(function(x){delete st.miss[C.key(x)];});save();setBoot();locD(l.length?'':'没找到能放的歌。网易云下的 .ncm、QQ 音乐下的加密格式放不了，要 mp3、flac、m4a 这类。');keepMood=true;retaste();};
+function latD(){[0,1,2].forEach(function(i){$('g'+i).className=st.go===i?'on':'';});var l=st.lat||[];$('lat').textContent=l.length?'最近切歌到出声：'+l.map(function(o){return(o[0]/1000).toFixed(1)+(o[1]?'':'*');}).join('、')+' 秒。带 * 的是没来得及提前缓冲。':'';}
+function locD(t){latD();var n=st.local.length;$('loct').textContent=t||(n?'有 '+n+' 首。打开漫走会先放其中一首，马上就响，没网也能听。':'把 mp3 存进手机，扫描一下，打开漫走就能马上响。');$('only').textContent=st.only?'只放手机里的：开':'只放手机里的：关';$('only').className=st.only?'on':'';$('only').hidden=$('lclr').hidden=!n;}
+window.onState=function(j){
+ if(!cur||ended)return;var s;try{s=JSON.parse(j);}catch(e){return;}
+ if(!s||(s.b||'').indexOf(cur.r.bv)<0)return;stt=s;at0=Date.now();
+ if(s.f){st.local=st.local.filter(function(x){return x.l!==cur.x.l;});msg('这个文件放不了，跳过。');save();cur.bad=1;go();return;}
+ if(Lraw&&s.d)rankL();
+ var A0=at(cur),mv=s.v&&!s.p&&(cur.x.l?s.t>0:s.t>A0+0.1||(pt>=0&&s.t>pt+0.02));if(s.v)pt=s.t;
+ if(timed&&want&&mv){timed=0;st.lat=(st.lat||[]).concat([[Date.now()-t0,wasR?1:0]]).slice(-10);latD();}
+ if(mv&&!started){if(A0&&s.t<A0-2&&!fixed){fixed=true;A.seek(A0);}started=true;fails=0;if(!st.tip){st.tip=1;msg('上滑下一首，下滑回上一首。');}else msg('');fill();}
+ if(!started){var w=Date.now()-t0;if(want&&w>2500)msg('正在加载…');if(want&&w>14000){fails++;ended=true;cur.bad=1;
+   if(fails>=3){msg('连着三首都放不出来，看看网络，或者点“B 站页面”。');want=false;A.stopped();draw();}else go();}return;}
+ if(!cur.x.l&&s.d>0&&s.d<45){st.hist.pop();cur.bad=1;go();return;} // 已下架的视频只剩十几秒的提示
+ $('t').textContent=mmss(s.t);$('d').textContent=mmss(s.d);if(!drag)$('fill').style.width=(s.d?Math.min(100,s.t/s.d*100):0)+'%';
+ if(want===s.p&&A.front()&&Date.now()-tapAt>2500){want=!s.p;A.user(want);draw();}
+ if(s.e||(s.d>30&&s.t>s.d-0.9)){C.bump(st,cur.x,0.6,0);save();go();}};
+window.cmd=function(c){
+ if(c==='next'){if(cur&&started&&!ended){var f=stt.d?Math.max(0,stt.t-at(cur))/(stt.d-at(cur)):0;if(f<0.6&&!liked()){C.bump(st,cur.x,0,f<0.2?1.5:0.7);st.skips.push({a:cur.x.a,s:name(cur)});st.skips=st.skips.slice(-30);}}go();}
+ else if(c==='prev')prev();
+ else if(c==='toggle')cmd(cur&&want?'pause':'play');
+ else if(c==='play'){if(!cur||ended){go();return;}want=true;tapAt=Date.now();if(pend)pend();else A.want(true);draw();}
+ else if(c==='pause'){want=false;tapAt=Date.now();A.want(false);draw();}
+ else if(c==='like')like();};
+function lkey(){return cur?(cur.x.x?cur.x.a+'|'+cur.r.bv:C.key(cur.x)):'';}
+function liked(){var k=lkey();return st.likes.some(function(l){return l.k===k;});}
+function like(){if(!cur)return;var k=lkey();
+ if(liked()){st.likes=st.likes.filter(function(l){return l.k!==k;});C.bump(st,cur.x,-3,0);[st.tags,st.artists].forEach(function(m){for(var o in m)m[o][0]=Math.max(0,m[o][0]);});}
+ else{st.likes.unshift({k:k,a:cur.x.a,s:name(cur),bv:cur.r.bv,c:cur.r.c||''});C.bump(st,cur.x,3,0);
+  if(st.likes.filter(function(l){return l.a===cur.x.a;}).length>=2&&st.follow.indexOf(cur.x.a)<0)st.follow.push(cur.x.a);}
+ save();draw();}
+function retaste(){if(!keepMood)st.mood=null;keepMood=false;var ok={};C.pool(st,CATALOG).forEach(function(x){ok[C.key(x)]=1;});st.q=st.q.filter(function(p){return st.block.indexOf(p.x.a)<0&&(!st.only&&p.x.m&&st.mood||(p.x.x?!st.only&&st.follow.indexOf(p.x.a)>=0:ok[C.key(p.x)]));});busy=null;save();draw();if(cur)fill();}
+function rows(id,list,txt,btn,fn,tap){var L=$(id);L.textContent='';list.forEach(function(o,i){var r=document.createElement('div');r.className='row';var s=document.createElement('span');s.textContent=txt(o);if(tap)s.onclick=function(){tap(o);};var b=document.createElement('button');b.textContent=btn;b.onclick=function(){fn(o,i);keepMood=true;retaste();};r.appendChild(s);r.appendChild(b);L.appendChild(r);});}
+function draw(){
+ $('pp').innerHTML=want?PAUSE:PLAY;$('pp').setAttribute('aria-label',want?'暂停':'继续');$('like').className=liked()?'on':'';$('like').setAttribute('aria-pressed',liked());
+ $('tn').textContent=st.mood?st.mood.name:st.on.length?st.on.join('、'):'什么都放';
+ var T=$('tags');T.textContent='';TAGS.forEach(function(t){var b=document.createElement('button'),on=st.on.indexOf(t)>=0;b.textContent=t;b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.onclick=function(){var i=st.on.indexOf(t);i<0?st.on.push(t):st.on.splice(i,1);retaste();};T.appendChild(b);});
+ $('start').hidden=!!cur;$('tip').textContent=(st.on.length?'从 ':'不选就什么都放，现在有 ')+C.pool(st,CATALOG).length+' 首'+(st.on.length?'里挑。':'。')+'放完一轮前不重复。';
+ var mine=st.follow.map(function(a){return{f:a};}).concat(st.custom);$('mine').hidden=!mine.length;
+ rows('mineL',mine,function(o){return o.f?o.f+'（歌手）':o.a+' - '+o.s;},'删掉',function(o){if(o.f)st.follow=st.follow.filter(function(a){return a!==o.f;});else st.custom=st.custom.filter(function(c){return c!==o;});});
+ $('lk').hidden=!st.likes.length;rows('lkL',st.likes,function(o){return o.a+' - '+o.s;},'删掉',function(o,i){st.likes.splice(i,1);},function(o){want=true;var lo=st.local.filter(function(c){return C.key(c)===o.k;})[0];if(lo){play(localP(lo));return;}if(!/^BV/.test(o.bv)){msg('这首已经不在手机里了。');sheet(false);return;}var x=o.k.indexOf('|BV')>0?1:0;play({x:{a:o.a,s:x?'':o.s,g:(CATALOG.filter(function(c){return C.key(c)===o.k;})[0]||{g:[]}).g,x:x},r:{bv:o.bv,title:o.s,c:o.c},rs:[]});});
+ $('bl').hidden=!st.block.length;rows('blL',st.block,function(a){return a;},'恢复',function(a){st.block=st.block.filter(function(b){return b!==a;});});}
+function sheet(on,full){$('sheet').className=(on?'on':'')+(full?' full':'');if(on)$('sheet').scrollTop=0;}
+window.back=function(){if($('say').className){$('say').className='';return true;}if(vid){video(false);return true;}if($('now').className==='f'){full(false);return true;}if(cur&&$('sheet').className.indexOf('on')>=0){sheet(false);return true;}return false;};
+function video(on){vid=on;$('now').className=on?'v':'';$('vid').textContent=on?'看封面':'看视频';A.video(on);}
+$('vid').onclick=function(){if(cur&&!cur.x.l)video(true);};
+$('lr').onclick=function(){if(vid)return;full(true);};$('full').ontouchstart=function(){hold=Date.now()+4000;};$('full').onscroll=null;$('ls').onclick=function(){shift(0.5);};$('lf').onclick=function(){shift(-0.5);};
+$('lx').onclick=function(){if(Lc.length>1)useL((Lc.i||0)+1,true);else lyr(true);};
+$('scan').onclick=function(){$('loct').textContent='正在扫描…';A.scan();};[0,1,2].forEach(function(i){$('g'+i).onclick=function(){st.go=i;save();latD();setBoot();if(started)pre();};});$('pickf').onclick=function(){A.pickFiles();};
+$('only').onclick=function(){st.only=!st.only;locD();retaste();};$('lclr').onclick=function(){st.local=[];st.only=false;setBoot();locD();keepMood=true;retaste();};
+$('taste').onclick=function(){sheet(true);};
+// 上滑下一首，下滑上一首，跟着手指走
+$('cov').onclick=function(){if(!vid)full(true);};
+(function(){var y0=0,x0=0,tm=0,on=0,dir=0,none=false,H=1,N=$('now');
+ N.addEventListener('touchstart',function(e){on=0;if(e.touches.length>1||!cur||vid||$('full').contains(e.target)||$('seek').contains(e.target))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;tm=Date.now();on=1;dir=0;H=$('vp').clientHeight;},{passive:true});
+ N.addEventListener('touchmove',function(e){if(!on)return;var d=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+  if(on===1){if(Math.abs(d)<10&&Math.abs(dx)<10)return;if(Math.abs(dx)>Math.abs(d)){on=0;return;}on=2;still();}
+  var n=d<0?1:-1,g=n>0?st.q[nextI()]:backs[backs.length-1];if(n!==dir){dir=n;ghost(g,n>0?'正在找歌…':'');}
+  none=n<0&&!g&&d>60;if(n<0&&!g)d*=0.25;dy=d;place(d,n);},{passive:true});
+ function end(ok){if(on!==2){on=0;return;}on=0;var v=Math.abs(dy)/Math.max(1,Date.now()-tm),far=Math.abs(dy)>H*0.18||(v>0.45&&Math.abs(dy)>32);
+  if(ok&&far&&(dir>0||backs.length)){cmd(dir>0?'next':'prev');if(dy)settle(0,dir);}
+  else{if(ok&&none)msg('前面没有了。');settle(0,dir);}}
+ N.addEventListener('touchend',function(){end(true);});N.addEventListener('touchcancel',function(){end(false);});})();
+// 跟它说
+function apply(o,req,ai){
+ o.block.forEach(function(a){if(st.block.indexOf(a)<0)st.block.push(a);st.follow=st.follow.filter(function(b){return b!==a;});});
+ (o.unblock||[]).concat(o.follow).forEach(function(a){st.block=st.block.filter(function(b){return b!==a;});});
+ o.follow.forEach(function(a){if(st.follow.indexOf(a)<0)st.follow.push(a);});
+ if(o.on)st.on=o.on;else if(o.off&&o.off.length)st.on=(st.on.length?st.on:TAGS).filter(function(t){return o.off.indexOf(t)<0;});
+ if(o.songs.length){o.songs.forEach(function(x){x.m=1;});if(ai)st.mood={name:o.mood||'刚说的口味',req:req,songs:o.songs};else st.mood={name:'点播',req:'',songs:o.songs};keepMood=true;st.q=[];}
+ else if(o.on||(o.off&&o.off.length))keepMood=false;else keepMood=true;
+ busy=null;var jump=ai?(o.now&&o.songs.length):(o.now||!!o.on);retaste();if(jump||!cur)go();}
+function more(){if(asking||!st.mood||!st.mood.req||!A.hasKey(st.ai.who))return;st.moreN=(st.moreD===new Date().toDateString()?st.moreN:0)||0;st.moreD=new Date().toDateString();if(st.moreN>=10)return;st.moreN++;
+ var id=asking=++aid;cb[id]=function(ok,t){asking=0;var o=ok&&Talk.parse(t);if(o&&st.mood){o.songs.forEach(function(x){x.m=1;});st.mood.songs=st.mood.songs.concat(o.songs);save();}};A.ai(id,st.ai.who,st.ai.model[st.ai.who],Talk.SYS,Talk.ask('',st,'',true));}
+var cb={};window.onAi=function(id,ok,t){var f=cb[id];delete cb[id];if(f)f(ok,t);};
+function why(t){if(t==='NET')return '连不上，看看网络。';if(/HTTP 401/.test(t))return '钥匙不对，去口味里重新粘贴一次。';if(/HTTP 403/.test(t))return '这家接口不让用，可能是地区不支持。换成另一家试试。';if(/HTTP 402|credit|balance/i.test(t))return '接口账户没余额了，要先充值。';if(/HTTP 404/.test(t))return '模型名不对，去口味里检查一下。';if(/HTTP 429|HTTP 5/.test(t))return '对方太忙，过一会儿再说一次。';return '出错了：'+t;}
+function speak(v){v=(v||$('q').value).trim();if(!v||$('send').disabled)return;
+ if(!A.hasKey(st.ai.who)){var o=Talk.local(v,st,CATALOG);if(!o){$('re').textContent='这句我没听懂。说风格或者歌手我能懂，想随便聊，要先在“我的口味”里填一把 API 钥匙。';return;}
+  $('q').value='';$('re').textContent=o.say;apply(o,v,false);return;}
+ $('send').disabled=true;$('re').textContent='正在选歌…';var id=asking=++aid;
+ cb[id]=function(ok,t){asking=0;$('send').disabled=false;var o=ok?Talk.parse(t):null;
+  if(!o){var l=Talk.local(v,st,CATALOG);$('re').textContent=(ok?'它回的我没看懂，再说一次。':why(t))+(l?'先按简单的来：'+l.say:'');if(l)apply(l,v,false);return;}
+  $('q').value='';$('re').textContent=o.say||'好了。';apply(o,v,true);if(o.now)setTimeout(function(){$('say').className='';},1600);};
+ A.ai(id,st.ai.who,st.ai.model[st.ai.who],Talk.SYS,Talk.ask(v,st,cur?cur.x.a+'-'+name(cur):''));}
+['太吵了，来点安静的','多来点公路','换成英文歌','来点粤语','什么都放'].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){speak(t);};$('sug').appendChild(b);});
+$('talk').onclick=function(){video(false);$('re').textContent='想换什么口味？直接说。';$('say').className='on';};$('say').onclick=function(e){if(e.target===$('say'))$('say').className='';};$('send').onclick=function(){speak();};
+function keys(){var w=st.ai.who;$('who').value=w;$('model').value=st.ai.model[w];$('key').value='';var h=A.hasKey(w);$('ks').textContent=h?'钥匙已存在这台手机里。清空后点保存就能删掉。':'不填也能听懂风格和歌手。填了 API 钥匙，就能随便说，由它给你选歌。按用量另外收费。';$('key').placeholder=h?'已保存，粘贴新的可替换':'粘贴 API 钥匙';}
+$('who').onchange=function(){st.ai.who=$('who').value;save();keys();};$('model').onchange=function(){var m=$('model').value.trim();if(m)st.ai.model[st.ai.who]=m;save();keys();};
+$('ksave').onclick=function(){A.setKey(st.ai.who,$('key').value);keys();$('ksave').textContent='好了';setTimeout(function(){$('ksave').textContent='保存钥匙';},1500);};keys();locD();$('shut').onclick=function(){sheet(false);};
+$('next').onclick=function(){cmd('next');};$('pp').onclick=function(){cmd('toggle');};$('like').onclick=like;$('start').onclick=go;$('web').onclick=function(){A.browse();};
+$('ban').onclick=function(){if(!cur)return;var a=cur.x.a;if(st.block.indexOf(a)<0)st.block.push(a);st.follow=st.follow.filter(function(b){return b!==a;});keepMood=true;retaste();go();};
+$('other').onclick=function(){if(!cur)return;var used=cur.used||[cur.r.bv];
+ function alt(rs){var r=C.choose(st,cur.x,rs.filter(function(r){return used.indexOf(r.bv)<0;}));if(!r){msg('没有别的版本了。');return;}
+  var n={x:cur.x,r:r,rs:rs,used:used.concat([r.bv])};st.hist.pop();play(n);}
+ if(cur.rs.length)alt(cur.rs);else{var c=cur,cx={a:c.x.a,s:c.x.s,g:c.x.g,x:c.x.x};msg('正在找别的版本…');busy=null;find(cx,function(p){if(p&&cur===c){cur={x:cx,r:c.r,rs:p.rs};alt(p.rs);}else msg('没有别的版本了。');},[],9);}};
+$('add').onclick=function(){var n=0;C.parseLines($('ta').value).forEach(function(l){
+  if(l.s){var x={a:l.a,s:l.s,g:[],u:1},k=C.key(x);if(st.custom.some(function(c){return C.key(c)===k;}))return;var o=CATALOG.filter(function(c){return C.key(c)===k;})[0];if(o)x.g=o.g;st.custom.push(x);n++;}
+  else if(st.follow.indexOf(l.a)<0){st.follow.push(l.a);n++;}
+  st.block=st.block.filter(function(b){return b!==l.a;});});
+ $('ta').value='';$('ta').blur();$('add').textContent=n?'加了 '+n+' 个':'没有新的';setTimeout(function(){$('add').textContent='加进去';},1800);retaste();};
+(function(){var s=$('seek'),f=0;function mv(e){var r=s.getBoundingClientRect();f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));$('fill').style.width=f*100+'%';}
+ s.onpointerdown=function(e){if(!started)return;drag=true;s.setPointerCapture(e.pointerId);mv(e);};s.onpointermove=function(e){if(drag)mv(e);};
+ s.onpointerup=function(){if(!drag)return;drag=false;if(stt.d)A.seek(Math.floor(Math.min(f,0.98)*stt.d));};s.onpointercancel=function(){drag=false;};})();
+var bt=null;try{bt=JSON.parse(A.booted()||'null');}catch(e){}
+var b0=bt&&st.local.filter(function(x){return x.l===bt.id;})[0];
+draw();if(b0){st.q=st.q.filter(function(p){return p.x.l!==b0.l;});b0=localP(b0);if(bt.at!==undefined){b0.a1=b0.a2=bt.at;b0.lq=2;}play(b0,true);}else if(st.hist.length)go();else sheet(true,true);
+</script></body></html>
